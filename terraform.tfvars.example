@@ -1,0 +1,21 @@
+# Copiar a terraform.tfvars y completar los valores.
+# No versionar terraform.tfvars (contiene el token HEC).
+
+# kubeconfig_path            = "~/.kube/config"
+# kubernetes_config_context = "arn:aws:eks:us-east-1:123456789012:cluster/mi-cluster"
+
+cluster_name = "cluster-a"
+
+splunk_host           = "splunk.ejemplo.local"
+splunk_port           = 8088
+splunk_tls            = "On"
+splunk_tls_verify     = "Off"
+splunk_event_index    = "eks_logs"
+splunk_host_event_index = "eks_logs"
+
+create_hec_secret = true
+splunk_hec_token  = "REEMPLAZA-CON-TU-HEC-TOKEN"
+
+# namespace     = "logging"
+# release_name  = "fluent-bit"
+# chart_version = "0.57.9"

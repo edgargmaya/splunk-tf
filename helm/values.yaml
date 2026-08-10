@@ -1,0 +1,51 @@
+# =============================================================================
+# Valores operativos del chart oficial fluent/fluent-bit
+# Pipeline de recoleccion: ver fluentbit-config.yaml
+# Overrides de runtime (cluster, Splunk, Secret): los inyecta Terraform
+# =============================================================================
+
+kind: DaemonSet
+
+image:
+  repository: cr.fluentbit.io/fluent/fluent-bit
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  create: true
+
+rbac:
+  create: true
+  nodeAccess: false
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi
+
+tolerations:
+  - operator: Exists
+
+flush: 5
+logLevel: info
+metricsPort: 2020
+
+# Placeholders; Terraform sobrescribe estos valores en apply
+clusterName: unset
+
+splunk:
+  host: unset
+  port: 8088
+  tls: "On"
+  tlsVerify: "Off"
+  eventIndex: eks_logs
+  eventSource: kubernetes
+  eventSourcetype: eks:container
+  hostEventIndex: eks_logs
+  hostEventSourcetype: eks:node
+
+envWithTpl:
+  - name: CLUSTER_NAME
+    value: "{{ .Values.clusterName }}"
